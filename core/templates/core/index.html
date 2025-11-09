@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Tumores</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <main>
+        <h1>Subir Resonancia</h1>
+        <p>Sube una imagen de resonancia para analizarla en busca de tumores.</p>
+
+        <form id="uploadForm">
+            <input type="file" id="imageInput" accept="image/*">
+            <button type="submit" id="uploadButton">Analizar Imagen</button>
+        </form>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Procesando imagen...</p>
+        </div>
+
+        <div id="error" class="hidden error-message"></div>
+
+        <div id="results" class="hidden">
+            <div class="image-container">
+                <h3>Imagen Original</h3>
+                <img id="previewImage" alt="Vista previa de la imagen original">
+            </div>
+            <div class="image-container">
+                <h3>Resultado del analisis</h3>
+                <img id="resultImage" alt="Imagen procesada por la API">
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'core/app.js' %}"></script>
+</body>
+</html>

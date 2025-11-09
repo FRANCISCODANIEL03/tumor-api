@@ -1,0 +1,4 @@
+db.sqlite3
+core/migrations/
+core/__pycache__/
+tumor_api/__pycache__/
